@@ -21,14 +21,14 @@ jobs:
 
       - name: Make Maven wrapper executable
         working-directory: backend
-        run: chmod +x mvnw
+        run: chmod +x mvn
 
       # `verify` runs Surefire unit tests, Failsafe H2 integration tests,
       # and the real PostgreSQL Testcontainers test. GitHub-hosted runners
       # provide Docker, so the PostgreSQL test is not skipped in CI.
       - name: Run backend verify
         working-directory: backend
-        run: ./mvnw -B verify
+        run: mvn -B verify
 
   frontend:
     name: Frontend (tests + production build)
