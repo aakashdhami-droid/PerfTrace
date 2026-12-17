@@ -19,10 +19,6 @@ jobs:
           java-version: '21'
           cache: maven
 
-      - name: Make Maven wrapper executable
-        working-directory: backend
-        run: chmod +x mvn
-
       # `verify` runs Surefire unit tests, Failsafe H2 integration tests,
       # and the real PostgreSQL Testcontainers test. GitHub-hosted runners
       # provide Docker, so the PostgreSQL test is not skipped in CI.
